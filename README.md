@@ -3,8 +3,11 @@
 # [Download the latest release](https://github.com/diiiamondmaster/woojify/releases)
 
 Grab **`woojify-vX.X.X-win-x64.zip`** from the Releases page - just the
-runnable files, no git needed. Extract anywhere writable (NOT Program
-Files) and run **`Woojify.exe`**.
+runnable files, no git needed. Extract the **`Woojify`** folder anywhere
+writable (Desktop is fine, not Program Files) and double-click
+**`Woojify.exe`**. If it ever fails to start, run **`Woojify-Debug.bat`**
+(same folder) - it shows the error on screen and writes a report to
+`%APPDATA%\Woojify\crash.txt`.
 
 *woo-jif-eye, verb - to convince a stereo audio device it is a full haptic vest.*
 
@@ -102,9 +105,8 @@ real bHaptics Player, a game connects but nothing happens:
 Requires the .NET 8 SDK (Windows build works from Windows or Linux):
 
 ```
-dotnet test tests/Woojify.Tests                 # 30+ tests, runs anywhere
-dotnet publish src/Woojify.App -c Release -r win-x64 --self-contained ^
-  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o out
+dotnet test                                 # all suites: core pipeline + app UI smoke tests
+dotnet publish src/Woojify.App -c Release -r win-x64 --self-contained -o out
 ```
 
 The headless harness can run the whole pipeline without Windows:

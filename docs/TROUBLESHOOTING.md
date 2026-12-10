@@ -1,5 +1,23 @@
 # Troubleshooting
 
+## The app does not start at all
+
+1. **Run `Woojify-Debug.bat`** (in the same folder as Woojify.exe). It
+   attaches a console, shows the startup log and any fatal error on
+   screen, and keeps the window open.
+2. **Check `%APPDATA%\Woojify\crash.txt`** - every fatal startup error is
+   written there with a full stack trace. Include it in any bug report.
+3. **Windows SmartScreen / antivirus**: unsigned downloads from the
+   internet can be blocked or silently quarantined. If a "Windows
+   protected your PC" dialog appears, choose "More info" > "Run anyway".
+   If your antivirus removed the exe, restore it and add an exclusion for
+   the folder.
+4. **Extract the WHOLE folder**, do not run Woojify.exe from inside the
+   zip, and do not install into Program Files (the updater needs write
+   access).
+5. If `crash.txt` mentions the **bHaptics stand-in port (15881)**, close
+   the real bHaptics Player (tray icon too) and start again.
+
 ## The vest does not appear in the device list
 
 - Windows Settings > Bluetooth: pair the Vest Edge, then check it shows in

@@ -25,6 +25,18 @@ Run on every push, on Windows **and** Linux CI:
 
 Run locally: `dotnet test tests/Woojify.Tests`
 
+## 1b. App UI smoke tests (Avalonia.Headless)
+
+`tests/Woojify.App.Tests` boots the REAL application - `App.axaml` theme,
+`MainWindow`, all seven page constructors, navigation, test-button wiring -
+against Avalonia's headless platform on both Linux and Windows CI. This is
+the launch-reproducer: v1.0.0 shipped a NullReferenceException in a page
+constructor that killed the app before a window appeared; these tests now
+fail the build for exactly that class of bug. They also assert that the
+bHaptics stand-in is listening and that UI buttons really drive the engine.
+
+Run locally: `dotnet test tests/Woojify.App.Tests`
+
 ## 2. Headless harness
 
 `src/Woojify.Headless`:
