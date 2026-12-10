@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
     <InvariantGlobalization>true</InvariantGlobalization>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <AssemblyName>Woojify.Core</AssemblyName>
     <RootNamespace>Woojify.Core</RootNamespace>
   </PropertyGroup>
