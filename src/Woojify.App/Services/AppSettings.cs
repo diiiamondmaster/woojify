@@ -19,8 +19,28 @@ public sealed class AppSettings
     public string ActiveProfile { get; set; } = "Default";
 
     private static string SettingsPath => Path.Combine(DataFolder, "settings.json");
-    public static string DataFolder => Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Woojify");
+
+    /// <summary>%APPDATA%\Woojify, with a temp-folder fallback so the app
+    /// still runs when profile storage is unavailable (kiosk/locked-down
+    /// machines, odd test environments).</summary>
+    public static string DataFolder { get; } = ResolveDataFolder();
+
+    private static string ResolveDataFolder()
+    {
+        try
+        {
+            var p = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Woojify");
+            Directory.CreateDirectory(p);
+            return p;
+        }
+        catch
+        {
+            var fallback = Path.Combine(Path.GetTempPath(), "Woojify");
+            try { Directory.CreateDirectory(fallback); } catch { }
+            return fallback;
+        }
+    }
 
     private static readonly JsonSerializerOptions Opts = new() { WriteIndented = true };
 

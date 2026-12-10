@@ -38,11 +38,16 @@ public sealed class AppServices
     public void Initialize()
     {
         if (_initialized) return;
-        _initialized = true;
+        _initialized = true;   // set first: a partially-initialized app must
+                               // not re-run Initialize and double-bind events
 
-        Directory.CreateDirectory(AppSettings.DataFolder);
-        Directory.CreateDirectory(ProfilesFolder);
-        Log.SetFile(Path.Combine(AppSettings.DataFolder, "woojify.log"));
+        try
+        {
+            Directory.CreateDirectory(AppSettings.DataFolder);
+            Directory.CreateDirectory(ProfilesFolder);
+            Log.SetFile(Path.Combine(AppSettings.DataFolder, "woojify.log"));
+        }
+        catch { /* storage unavailable: keep running with in-memory state */ }
         Log.Info($"=== Woojify {AppVersion} starting ===");
 
         Settings = AppSettings.Load();
