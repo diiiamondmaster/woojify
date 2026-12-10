@@ -14,13 +14,32 @@ namespace Woojify.App.Views;
 public partial class GamesView : UserControl
 {
     private CatalogGame? _selected;
+    private TextBlock? _liveStatus;
+    private readonly Avalonia.Threading.DispatcherTimer _liveTimer =
+        new() { Interval = TimeSpan.FromSeconds(2) };
 
     public GamesView()
     {
         InitializeComponent();
         GameList.SelectionChanged += (_, _) => ShowSelected();
-        OnShown();
         AppServices.Instance.InstalledGamesChanged += () => Dispatcher.UIThread.Post(OnShown);
+        _liveTimer.Tick += (_, _) => RefreshLiveStatus();
+        _liveTimer.Start();
+    }
+
+    /// <summary>Is this game currently talking to Woojify? Matches the
+    /// connected client's app id / name against the catalog matchers.</summary>
+    private void RefreshLiveStatus()
+    {
+        if (_liveStatus == null || _selected == null) return;
+        var connected = AppServices.Instance.Runtime.Bhaptics.CurrentGames();
+        var match = connected.FirstOrDefault(g =>
+            _selected.NameMatchers.Any(m => g.AppName.ToLowerInvariant().Contains(m)) ||
+            g.AppName.ToLowerInvariant().Contains(_selected.Title.ToLowerInvariant()));
+        _liveStatus.Text = match != null
+            ? $"LIVE: this game is talking to Woojify ({match.MessagesReceived} messages, last {match.LastSeen:HH:mm:ss})"
+            : "Waiting for this game to talk (launch it, or finish the mod install above)";
+        _liveStatus.Opacity = match != null ? 1.0 : 0.7;
     }
 
     public void OnShown() => LoadList();
@@ -102,16 +121,16 @@ public partial class GamesView : UserControl
         if (!string.IsNullOrEmpty(_selected.Notes))
             panel.Children.Add(new TextBlock { Text = _selected.Notes, TextWrapping = TextWrapping.Wrap, FontSize = 12, Opacity = 0.75 });
 
-        var status = new TextBlock { Text = "Live: waiting for this game to talk...", Opacity = 0.7 };
+        var status = new TextBlock { Text = "Waiting for this game to talk...", Opacity = 0.7 };
         panel.Children.Add(status);
         _liveStatus = status;
+        _ = _liveTimer;   // timer started in ctor; ensure status refreshes
+        RefreshLiveStatus();
 
         var scroll = new ScrollViewer { Content = panel };
         Detail.Children.Clear();
         Detail.Children.Add(scroll);
     }
-
-    private TextBlock? _liveStatus;
 
     private static void OpenUrl(string url)
     {
