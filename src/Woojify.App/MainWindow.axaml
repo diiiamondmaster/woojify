@@ -1,0 +1,53 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:v="using:Woojify.App.Views"
+        x:Class="Woojify.App.MainWindow"
+        Title="Woojify - a vested interest in your immersion"
+        Width="1080" Height="720" MinWidth="940" MinHeight="640"
+        WindowStartupLocation="CenterScreen">
+
+  <Grid ColumnDefinitions="220, *">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <!-- Left navigation -->
+    <Border Grid.Column="0" Grid.Row="0" Background="#141414" Padding="12,18,12,12">
+      <StackPanel Spacing="6">
+        <TextBlock Text="Woojify" FontSize="24" FontWeight="Bold" Margin="4,0,0,10" />
+        <TextBlock Text="v1.0" FontSize="12" Opacity="0.5" Margin="4,0,0,14" x:Name="VersionLabel" />
+        <ListBox x:Name="Nav" MinHeight="330">
+          <ListBoxItem>Dashboard</ListBoxItem>
+          <ListBoxItem>Games</ListBoxItem>
+          <ListBoxItem>Tuning</ListBoxItem>
+          <ListBoxItem>Calibrate</ListBoxItem>
+          <ListBoxItem>Audio Setup</ListBoxItem>
+          <ListBoxItem>Updates</ListBoxItem>
+          <ListBoxItem>Diagnostics</ListBoxItem>
+        </ListBox>
+        <TextBlock x:Name="ServerStatus" Text="server: starting..." FontSize="12" Opacity="0.7" TextWrapping="Wrap" Margin="4,10,0,0" />
+        <TextBlock x:Name="VestStatus" Text="vest: not connected" FontSize="12" Opacity="0.7" TextWrapping="Wrap" />
+      </StackPanel>
+    </Border>
+
+    <!-- Page content -->
+    <Panel Grid.Column="1" Grid.Row="0">
+      <v:DashboardView x:Name="PageDashboard" IsVisible="True" />
+      <v:GamesView x:Name="PageGames" IsVisible="False" />
+      <v:TuneView x:Name="PageTune" IsVisible="False" />
+      <v:CalibrateView x:Name="PageCalibrate" IsVisible="False" />
+      <v:AudioView x:Name="PageAudio" IsVisible="False" />
+      <v:UpdatesView x:Name="PageUpdates" IsVisible="False" />
+      <v:DiagnosticsView x:Name="PageDiagnostics" IsVisible="False" />
+    </Panel>
+
+    <!-- Status bar -->
+    <Border Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="1" Background="#101010" Padding="10,4">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock x:Name="StatusLeft" Text="ready" VerticalAlignment="Center" Opacity="0.7" />
+        <TextBlock x:Name="StatusRight" Text="" VerticalAlignment="Center" Opacity="0.7" />
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

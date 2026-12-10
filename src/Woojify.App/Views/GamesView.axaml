@@ -1,0 +1,22 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Woojify.App.Views.GamesView">
+  <Grid ColumnDefinitions="360,*" Margin="18">
+    <Border Classes="card" VerticalAlignment="Stretch">
+      <Grid RowDefinitions="Auto,*,Auto">
+        <TextBlock Classes="h1" Text="Games" />
+        <ListBox x:Name="GameList" Grid.Row="1" Margin="0,8,0,8" />
+        <Button Grid.Row="2" Content="Rescan Steam libraries" Click="OnRescan" />
+      </Grid>
+    </Border>
+
+    <Border Classes="card" Grid.Column="1" VerticalAlignment="Stretch">
+      <ScrollViewer>
+        <StackPanel Spacing="8" x:Name="Detail">
+          <TextBlock Classes="h1" Text="Select a game" />
+          <TextBlock Classes="muted" Text="Pick a game on the left to see how Woojify feeds it." TextWrapping="Wrap" />
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+  </Grid>
+</UserControl>

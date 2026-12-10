@@ -1,0 +1,38 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Woojify.App.Views.DiagnosticsView">
+  <ScrollViewer>
+    <StackPanel Margin="18" Spacing="8" MaxWidth="860">
+      <TextBlock Classes="h1" Text="Diagnostics" />
+      <TextBlock Classes="muted" Text="The same verification suite that runs on the build server. If everything is green here, the haptic pipeline is provably healthy on this machine." />
+
+      <Border Classes="card">
+        <StackPanel Spacing="10">
+          <StackPanel Orientation="Horizontal" Spacing="10">
+            <Button Classes="big" Content="Run self-tests" Click="OnRunTests" />
+            <Button Content="Open logs folder" Click="OnOpenLogs" />
+            <Button Content="Open audition pack" Click="OnOpenAudition" />
+          </StackPanel>
+          <TextBlock x:Name="TestSummary" TextWrapping="Wrap" />
+          <ListBox x:Name="Results" MinHeight="180" MaxHeight="280" />
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="h2" Text="Protocol statistics" />
+          <TextBlock x:Name="StatsText" TextWrapping="Wrap" />
+          <TextBlock Classes="muted" FontSize="12" TextWrapping="Wrap"
+                     Text="Parse failures mean a game sent a message shape we do not understand yet. The log tail below shows the raw payloads - send it to the project and support will be added." />
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="h2" Text="Recent log" />
+          <ListBox x:Name="LogList" MinHeight="120" MaxHeight="240" />
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

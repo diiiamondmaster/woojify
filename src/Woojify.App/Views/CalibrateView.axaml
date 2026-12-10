@@ -1,0 +1,47 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Woojify.App.Views.CalibrateView">
+  <ScrollViewer>
+    <StackPanel Margin="18" Spacing="8" MaxWidth="760">
+      <TextBlock Classes="h1" Text="Calibration wizard" />
+      <TextBlock Classes="muted" Text="Teach Woojify how YOUR vest maps stereo + frequency to physical locations. Takes about 2 minutes. Wear the vest with the audio output running." />
+
+      <Border Classes="card">
+        <StackPanel Spacing="10">
+          <TextBlock x:Name="StepTitle" Text="1. Prepare" FontWeight="SemiBold" FontSize="16" />
+          <TextBlock x:Name="StepBody" TextWrapping="Wrap"
+                     Text="- Put the vest on and start its audio output on the Audio Setup page.&#xA;- On the vest itself, prefer 'Focused' mode (check the vest manual; hold the mode button). Focused gives tighter driver localization.&#xA;- Make sure the room is quiet enough to feel subtle taps." />
+          <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,6,0,0">
+            <Button Classes="big" Content="Start calibration" x:Name="StartBtn" Click="OnStart" />
+            <Button Content="Back" x:Name="BackBtn" Click="OnBack" IsVisible="false" />
+          </StackPanel>
+          <ProgressBar x:Name="Progress" MinHeight="6" IsVisible="false" />
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card" IsVisible="false" x:Name="ProbeCard">
+        <StackPanel Spacing="10">
+          <TextBlock x:Name="ProbeTitle" Text="Feeling: LEFT CHEST" FontSize="16" FontWeight="SemiBold" />
+          <TextBlock TextWrapping="Wrap" x:Name="ProbeHint"
+                     Text="A pulse will play on the zone shown above. Compare where you FELT it with where it was aimed." />
+          <StackPanel Orientation="Horizontal" Spacing="10">
+            <Button Content="Play pulse again" Click="OnPlayProbe" />
+          </StackPanel>
+          <TextBlock Text="Where did you feel it?" FontWeight="SemiBold" />
+          <Grid x:Name="FeltGrid" ColumnDefinitions="*,*,*" />
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card" IsVisible="false" x:Name="ResultCard">
+        <StackPanel Spacing="8">
+          <TextBlock Text="Calibration complete" FontSize="16" FontWeight="SemiBold" />
+          <TextBlock x:Name="ResultText" TextWrapping="Wrap" />
+          <StackPanel Orientation="Horizontal" Spacing="10">
+            <Button Content="Save as 'Calibrated' profile" Classes="big" Click="OnSaveResult" />
+            <Button Content="Discard" Click="OnDiscard" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

@@ -1,0 +1,73 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Woojify.App.Views.DashboardView">
+  <ScrollViewer>
+    <StackPanel Margin="18" Spacing="4">
+      <TextBlock Classes="h1" Text="Dashboard" />
+      <TextBlock Classes="muted" Text="Live status of your vest pipeline. Wear the vest, launch a game, watch events flow." />
+
+      <Grid ColumnDefinitions="*,*,*" Margin="0,14,0,0">
+        <Border Classes="card">
+          <StackPanel>
+            <TextBlock Classes="h2" Text="Event source" />
+            <TextBlock x:Name="ServerText" Text="bHaptics stand-in: -" TextWrapping="Wrap" />
+            <TextBlock x:Name="GamesText" Text="Games connected: 0" TextWrapping="Wrap" Margin="0,6,0,0" />
+            <TextBlock x:Name="MsgText" Text="Messages: 0" Opacity="0.7" />
+          </StackPanel>
+        </Border>
+        <Border Classes="card" Grid.Column="1">
+          <StackPanel>
+            <TextBlock Classes="h2" Text="Vest output" />
+            <TextBlock x:Name="VestText" Text="not started" TextWrapping="Wrap" />
+            <TextBlock x:Name="VestHint" Classes="muted" Text="Set up your vest audio device on the Audio Setup page." TextWrapping="Wrap" Margin="0,6,0,0" />
+          </StackPanel>
+        </Border>
+        <Border Classes="card" Grid.Column="2">
+          <StackPanel>
+            <TextBlock Classes="h2" Text="Engine" />
+            <TextBlock x:Name="EngineText" Text="events: 0" TextWrapping="Wrap" />
+            <TextBlock x:Name="VoicesText" Text="voices: 0" Opacity="0.7" />
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <Grid ColumnDefinitions="280,*" Margin="0,6,0,0">
+        <Border Classes="card">
+          <StackPanel>
+            <TextBlock Classes="h2" Text="Body monitor" />
+            <Canvas Width="250" Height="210" Margin="0,4,0,0">
+              <!-- torso outline -->
+              <Ellipse Canvas.Left="55" Canvas.Top="30" Width="140" Height="130" Fill="#20262B" />
+              <!-- zones -->
+              <Ellipse x:Name="DotFrontLeft" Classes="zoneDot" Canvas.Left="72" Canvas.Top="58" />
+              <Ellipse x:Name="DotFrontRight" Classes="zoneDot" Canvas.Left="132" Canvas.Top="58" />
+              <Ellipse x:Name="DotSideLeft" Classes="zoneDot" Canvas.Left="34" Canvas.Top="108" />
+              <Ellipse x:Name="DotSideRight" Classes="zoneDot" Canvas.Left="172" Canvas.Top="108" />
+              <Ellipse x:Name="DotBackLeft" Classes="zoneDot" Canvas.Left="72" Canvas.Top="150" />
+              <Ellipse x:Name="DotBackRight" Classes="zoneDot" Canvas.Left="132" Canvas.Top="150" />
+              <TextBlock Canvas.Left="24" Canvas.Top="26" Text="F L" FontSize="11" Opacity="0.7" />
+              <TextBlock Canvas.Left="190" Canvas.Top="26" Text="F R" FontSize="11" Opacity="0.7" />
+              <TextBlock Canvas.Left="8" Canvas.Top="100" Text="S" FontSize="11" Opacity="0.7" />
+              <TextBlock Canvas.Left="228" Canvas.Top="100" Text="S" FontSize="11" Opacity="0.7" />
+              <TextBlock Canvas.Left="24" Canvas.Top="186" Text="B L" FontSize="11" Opacity="0.7" />
+              <TextBlock Canvas.Left="192" Canvas.Top="186" Text="B R" FontSize="11" Opacity="0.7" />
+            </Canvas>
+            <TextBlock Classes="muted" Text="F = chest, S = side, B = back. Brightness = live haptic intensity." TextWrapping="Wrap" FontSize="11" />
+          </StackPanel>
+        </Border>
+
+        <Border Classes="card" Grid.Column="1">
+          <Grid RowDefinitions="Auto,*,Auto">
+            <TextBlock Classes="h2" Text="Activity" />
+            <ListBox x:Name="ActivityList" Grid.Row="1" MinHeight="240" MaxHeight="320" />
+            <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="10" Margin="0,8,0,0">
+              <Button Content="Test all zones" Click="OnTestAll" />
+              <Button Content="Test heartbeat" Click="OnTestHeartbeat" />
+              <Button Content="Test gunfire sweep" Click="OnTestSweep" />
+            </StackPanel>
+          </Grid>
+        </Border>
+      </Grid>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

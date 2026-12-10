@@ -1,0 +1,33 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Woojify.App.Views.TuneView">
+  <ScrollViewer>
+    <StackPanel Margin="18" Spacing="6">
+      <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+        <TextBlock Classes="h1" Text="Tuning" VerticalAlignment="Center" />
+        <ComboBox x:Name="ProfileCombo" Grid.Column="1" MinWidth="180" />
+        <Button Grid.Column="2" Content="Save profile" Click="OnSave" Margin="8,0,0,0" />
+        <Button Grid.Column="3" Content="Reset to defaults" Click="OnReset" Margin="8,0,0,0" />
+      </Grid>
+      <TextBlock Classes="muted" Text="Shape how each zone and each effect category feels. Test buttons fire a sample you can feel immediately." />
+
+      <TextBlock Classes="h2" Text="Zones (6 haptic points)" />
+      <Grid ColumnDefinitions="*,*,*" x:Name="ZoneGrid" />
+
+      <TextBlock Classes="h2" Text="Effect categories" />
+      <Grid ColumnDefinitions="*,*,*" x:Name="CategoryGrid" />
+
+      <TextBlock Classes="h2" Text="Global" />
+      <Border Classes="card" HorizontalAlignment="Left" MinWidth="420">
+        <StackPanel Spacing="10">
+          <TextBlock Text="Master gain" />
+          <Slider x:Name="MasterGain" Minimum="0" Maximum="1" Width="380" />
+          <TextBlock Text="Intensity curve (gamma; &lt;1 = punchier lows, &gt;1 = more headroom)" />
+          <Slider x:Name="Gamma" Minimum="0.3" Maximum="3" Width="380" />
+          <TextBlock Text="Intensity threshold (dead zone)" />
+          <Slider x:Name="Threshold" Minimum="0" Maximum="0.4" Width="380" />
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

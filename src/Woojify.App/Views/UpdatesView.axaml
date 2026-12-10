@@ -1,0 +1,29 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Woojify.App.Views.UpdatesView">
+  <ScrollViewer>
+    <StackPanel Margin="18" Spacing="8" MaxWidth="780">
+      <TextBlock Classes="h1" Text="Updates" />
+      <TextBlock x:Name="CurrentVersionText" Classes="muted" Text="Current version: -" />
+
+      <Border Classes="card">
+        <StackPanel Spacing="10">
+          <StackPanel Orientation="Horizontal" Spacing="10">
+            <Button Classes="big" Content="Check for updates" Click="OnCheck" />
+            <TextBlock x:Name="CheckStatus" VerticalAlignment="Center" />
+          </StackPanel>
+          <TextBlock x:Name="ReleaseTitle" FontWeight="SemiBold" FontSize="16" IsVisible="false" />
+          <TextBlock x:Name="ReleaseNotes" TextWrapping="Wrap" IsVisible="false" />
+          <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,8,0,0">
+            <Button x:Name="DownloadBtn" Classes="big" Content="Download and install" IsVisible="false" Click="OnDownload" />
+          </StackPanel>
+          <ProgressBar x:Name="Progress" IsVisible="false" MinHeight="6" />
+          <TextBlock x:Name="ProgressText" IsVisible="false" />
+        </StackPanel>
+      </Border>
+
+      <TextBlock Classes="muted" FontSize="12" TextWrapping="Wrap"
+                 Text="Updates are pulled straight from this project's GitHub Releases. The app stages the new version, exits, swaps folders and restarts itself." />
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

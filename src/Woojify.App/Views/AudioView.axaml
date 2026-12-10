@@ -1,0 +1,71 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Woojify.App.Views.AudioView">
+  <ScrollViewer>
+    <StackPanel Margin="18" Spacing="8" MaxWidth="860">
+      <TextBlock Classes="h1" Text="Audio Setup" />
+      <TextBlock Classes="muted" Text="Point Woojify at the vest's Bluetooth audio device. Your headphones stay on their own device - Woojify only sends haptic signal to the vest." />
+
+      <Border Classes="card">
+        <StackPanel Spacing="10">
+          <TextBlock Classes="h2" Text="Vest output device" />
+          <ComboBox x:Name="DeviceCombo" MinWidth="480" HorizontalAlignment="Left" />
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <TextBlock Text="Buffer (latency):" VerticalAlignment="Center" />
+            <ComboBox x:Name="BufferCombo">
+              <ComboBoxItem>Aggressive (20 ms)</ComboBoxItem>
+              <ComboBoxItem>Balanced (40 ms)</ComboBoxItem>
+              <ComboBoxItem>Safe (80 ms)</ComboBoxItem>
+            </ComboBox>
+            <Button Content="Start" x:Name="StartBtn" Classes="big" Click="OnStart" />
+            <Button Content="Stop" Click="OnStop" />
+          </StackPanel>
+          <TextBlock x:Name="OutputStatus" TextWrapping="Wrap" Opacity="0.8" />
+          <TextBlock Classes="muted" FontSize="12" TextWrapping="Wrap"
+                     Text="Tip: pair the vest in Windows Bluetooth settings first (it appears as a stereo audio device). Windows Bluetooth (SBC) adds roughly 150-250 ms of radio latency - use the built-in Latency Tap Test below to measure your actual number. Aggressive buffer shaves up to 60 ms off our side of the chain." />
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card">
+        <StackPanel Spacing="10">
+          <TextBlock Classes="h2" Text="Test signals" />
+          <StackPanel Orientation="Horizontal" Spacing="10">
+            <Button Content="Left tone" Click="OnToneL" />
+            <Button Content="Right tone" Click="OnToneR" />
+            <Button Content="Back zone pulse" Click="OnPulseBack" />
+            <Button Content="All-zone tour" Click="OnTour" />
+          </StackPanel>
+          <TextBlock Classes="muted" Text="Left tone should feel on the left side of your torso. If left/right are swapped, swap the pan sliders on the Tuning page (or flip the vest's L/R switch)." />
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card">
+        <StackPanel Spacing="10">
+          <TextBlock Classes="h2" Text="Audio fallback mode (works with any game)" />
+          <TextBlock TextWrapping="Wrap" Opacity="0.8"
+                     Text="Captures the audio your headphones play, detects bass transients, stereo direction and rumble, and converts them to haptics. Use this for games with no bHaptics integration (Compass, The Wizards, Minecraft, Behemoth without its mod)." />
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <ToggleSwitch x:Name="FallbackToggle" />
+            <TextBlock Text="Listen to device:" VerticalAlignment="Center" />
+            <ComboBox x:Name="LoopbackCombo" MinWidth="360" />
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <TextBlock Text="Sensitivity:" VerticalAlignment="Center" />
+            <Slider x:Name="Sensitivity" Minimum="0.3" Maximum="2.5" Width="300" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card">
+        <StackPanel Spacing="10">
+          <TextBlock Classes="h2" Text="Latency tap test" />
+          <WrapPanel>
+            <Button Content="Fire now, then tap FELT when the vest hits" Click="OnLatencyFire" Margin="0,0,10,0" />
+            <Button Content="FELT IT" x:Name="FeltBtn" Click="OnLatencyFelt" FontWeight="Bold" />
+          </WrapPanel>
+          <TextBlock x:Name="LatencyText" TextWrapping="Wrap" Text="Includes your reaction time (~150-250 ms), so treat it as an upper bound. A 'fresh' Windows Bluetooth link usually lands around 350-500 ms; a good day is under 300." />
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
