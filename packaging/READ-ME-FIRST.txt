@@ -1,0 +1,30 @@
+Woojify v1.0.1 - turn your Woojer Vest Edge into an approximation of a
+real haptic vest.
+
+QUICK START
+-----------
+1. Extract this whole folder anywhere writable (Desktop, Documents).
+   Do NOT run it from inside the zip, and avoid Program Files.
+2. Pair the Woojer Vest Edge in Windows Bluetooth settings
+   (it appears as a stereo audio device).
+3. Double-click Woojify.exe.
+4. Go to "Audio Setup", pick the vest under "Vest output device",
+   choose a buffer (Balanced is a good start) and press Start.
+5. Press "Left tone" - you should feel the left side of the vest.
+6. Launch a supported game - see the README on GitHub for the list
+   and the one-time mod installs for some titles:
+   https://github.com/diiiamondmaster/woojify
+
+IF WOOJIFY DOES NOT START
+-------------------------
+Run Woojify-Debug.bat instead. It shows errors on screen and writes
+reports to %APPDATA%\Woojify\crash.txt - include that file in any
+bug report.
+
+If Windows SmartScreen warns about the download: this build is not
+code-signed. Click "More info" > "Run anyway".
+
+UPDATES
+-------
+Woojify checks GitHub for updates on the Updates page - the Download
+button pulls the new version and applies it on restart.

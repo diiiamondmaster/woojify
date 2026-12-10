@@ -20,11 +20,8 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
-      - name: Build
-        run: dotnet build -c Release
-
-      - name: Run tests
-        run: dotnet test tests/Woojify.Tests -c Release --no-build --logger "trx" --results-directory test-results
+      - name: Run all test suites (core pipeline + app UI smoke tests)
+        run: dotnet test -c Release --logger "trx" --results-directory test-results
 
       - name: Headless self-test suite
         run: dotnet run --project src/Woojify.Headless -c Release --no-build -- selftest
@@ -49,11 +46,19 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
-      - name: Publish win-x64
+      # Folder layout (not single-file): more robust to launch, no 170 MB
+      # self-extraction step, far friendlier to antivirus heuristics, and
+      # it matches the reference release pattern.
+      - name: Publish win-x64 (portable folder)
         run: >
           dotnet publish src/Woojify.App -c Release -r win-x64 --self-contained
-          -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
-          -p:DebugType=none -o artifacts/woojify-win-x64
+          -p:DebugType=embedded -o artifacts/woojify-win-x64
+
+      - name: Add launcher and readme
+        shell: pwsh
+        run: |
+          Copy-Item packaging/Woojify-Debug.bat artifacts/woojify-win-x64/
+          Copy-Item packaging/READ-ME-FIRST.txt artifacts/woojify-win-x64/
 
       - name: Upload app artifact
         uses: actions/upload-artifact@v4
