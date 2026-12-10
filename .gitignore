@@ -16,3 +16,4 @@ Thumbs.db
 woojify-backup/
 .woojify-staging/
 crash.txt
+.avalonia-build-tasks/
