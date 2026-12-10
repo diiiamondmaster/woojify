@@ -61,8 +61,4 @@ public partial class MainWindow : Window
         StatusRight.Text = $"engine voices: {s.Runtime.Engine.Stats.ActiveVoices}";
     }
 
-    private void InitializeComponent()
-    {
-        Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(this);
-    }
 }

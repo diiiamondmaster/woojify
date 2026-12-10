@@ -70,7 +70,6 @@ public partial class DiagnosticsView : UserControl
         catch { }
     }
 
-    private void InitializeComponent() => Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(this);
 }
 
 internal static class StatsExt

@@ -134,5 +134,4 @@ public partial class UpdatesView : UserControl
         }
     }
 
-    private void InitializeComponent() => Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(this);
 }

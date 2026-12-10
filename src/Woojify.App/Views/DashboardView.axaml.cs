@@ -77,14 +77,14 @@ public partial class DashboardView : UserControl
         dot.Fill = new SolidColorBrush(Color.FromRgb(r, g, 60));
     }
 
-    private void OnTestAll(object? sender, RoutedEventArgs e)
+    internal void OnTestAll(object? sender, RoutedEventArgs e)
     {
         var eng = AppServices.Instance.Runtime.Engine;
         foreach (var z in Enum.GetValues<Zone>())
             eng.Submit(new HapticEvent(z, 0.8f, 120, EventCategory.Melee));
     }
 
-    private void OnTestHeartbeat(object? sender, RoutedEventArgs e)
+    internal void OnTestHeartbeat(object? sender, RoutedEventArgs e)
     {
         var eng = AppServices.Instance.Runtime.Engine;
         eng.Submit(new HapticEvent(Zone.BackLeft, 0.7f, 130, EventCategory.Heartbeat));
@@ -105,5 +105,4 @@ public partial class DashboardView : UserControl
         });
     }
 
-    private void InitializeComponent() => Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(this);
 }

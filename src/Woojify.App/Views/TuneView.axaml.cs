@@ -68,6 +68,9 @@ public partial class TuneView : UserControl
 
     private void BuildZoneGrid()
     {
+        // 6 zone cards: 2 rows x 3 columns.
+        ZoneGrid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        ZoneGrid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         for (int i = 0; i < 6; i++)
         {
             var zone = (Zone)i;
@@ -104,15 +107,21 @@ public partial class TuneView : UserControl
                     _zoneUis.Add(new ZoneUi { Zone = zone, Gain = gain, Carrier = carrier, Pan = pan, Value = value });
                 })
             };
+            Grid.SetColumn(card, i % 3);
+            Grid.SetRow(card, i / 3);
             ZoneGrid.Children.Add(card);
         }
     }
 
     private void BuildCategoryGrid()
     {
+        // 9 category cards: 3 rows x 3 columns.
+        for (int r = 0; r < 3; r++)
+            CategoryGrid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         var cats = new[] { EventCategory.Gunfire, EventCategory.Impact, EventCategory.Melee, EventCategory.Magic, EventCategory.Footstep, EventCategory.Heartbeat, EventCategory.Ambience, EventCategory.UI, EventCategory.Custom };
-        foreach (var cat in cats)
+        for (int i = 0; i < cats.Length; i++)
         {
+            var cat = cats[i];
             var card = new Border
             {
                 Classes = { "card" },
@@ -137,6 +146,8 @@ public partial class TuneView : UserControl
                     _catUis.Add(new CatUi { Category = cat, Gain = gain, Value = value });
                 })
             };
+            Grid.SetColumn(card, i % 3);
+            Grid.SetRow(card, i / 3);
             CategoryGrid.Children.Add(card);
         }
     }
@@ -165,7 +176,8 @@ public partial class TuneView : UserControl
         _p.Zones[zone].CarrierHz = (float)ui.Carrier.Value;
         _p.Zones[zone].PanLeft = pan;
         _p.Zones[zone].PanRight = 1f - pan;
-        ui.Value.Text = $"gain {ui.Gain.Value:0.00}  {ui.Carrier.Value:0} Hz  pan {(pan < 0.5 ? "L" : "R")}{(int)MathF.Abs(pan - 0.5f) * 100}";
+        var panPct = (int)MathF.Round(MathF.Abs(pan - 0.5f) * 200f);
+        ui.Value.Text = $"gain {ui.Gain.Value:0.00}  {ui.Carrier.Value:0} Hz  pan {(pan < 0.5 ? "L" : "R")}{panPct}";
         AppServices.Instance.UpdateProfile(_p);
     }
 
@@ -201,5 +213,4 @@ public partial class TuneView : UserControl
         AppServices.Instance.UpdateProfile(_p);
     }
 
-    private void InitializeComponent() => Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(this);
 }

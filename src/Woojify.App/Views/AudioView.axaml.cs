@@ -18,11 +18,12 @@ public partial class AudioView : UserControl
         Sensitivity.ValueChanged += (_, _) =>
         {
             var s = AppServices.Instance;
+            if (s.Settings == null) return;   // can fire before startup finished
             s.Settings.FallbackSensitivity = (float)Sensitivity.Value;
             s.Settings.Save();
-            if (s.Runtime.AudioFallback != null) s.Runtime.AudioFallback.Sensitivity = (float)Sensitivity.Value;
+            if (s.Runtime?.AudioFallback != null)
+                s.Runtime.AudioFallback.Sensitivity = (float)Sensitivity.Value;
         };
-        OnShown();
     }
 
     public void OnShown()
@@ -167,5 +168,4 @@ public partial class AudioView : UserControl
         };
     }
 
-    private void InitializeComponent() => Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(this);
 }

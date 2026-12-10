@@ -161,5 +161,4 @@ public partial class CalibrateView : UserControl
 
     private void OnDiscard(object? sender, RoutedEventArgs e) => OnBack(sender, e);
 
-    private void InitializeComponent() => Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(this);
 }
