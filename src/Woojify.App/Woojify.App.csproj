@@ -8,7 +8,7 @@
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
     <InvariantGlobalization>false</InvariantGlobalization>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <AssemblyName>Woojify</AssemblyName>
     <RootNamespace>Woojify.App</RootNamespace>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
@@ -19,11 +19,21 @@
     <PackageReference Include="Avalonia.Desktop" Version="11.1.3" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="11.1.3" />
     <PackageReference Include="Avalonia.Fonts.Inter" Version="11.1.3" />
-    <PackageReference Include="NAudio" Version="2.2.1" />
+    <!-- Only the modules we use: WASAPI out/loopback + core wave types.
+         The NAudio meta-package would pull NAudio.WinForms and a full
+         Microsoft.WindowsDesktop.App framework dependency (WPF/WinForms)
+         we do not need - it bloats the exe by ~100 MB and drags the
+         desktop runtime into the single-file bundle. -->
+    <PackageReference Include="NAudio.Core" Version="2.2.1" />
+    <PackageReference Include="NAudio.Wasapi" Version="2.2.1" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Woojify.Core\Woojify.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Woojify.App.Tests" />
   </ItemGroup>
 
 </Project>
